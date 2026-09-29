@@ -56,6 +56,7 @@ import hydraulic6 from "@/assets/hydraulic-lifts/HYDRAULIC LIFT 6.jpeg";
 import structure1 from "@/assets/structure-lifts/STRUCTURAL LIFT 1.png";
 import structure2 from "@/assets/structure-lifts/STRUCTURAL LIFT 2.png";
 import structure3 from "@/assets/structure-lifts/STRUCTURAL LIFT 3.png";
+import { unsetMarker } from "@tanstack/react-query";
 
 /* ===============================
    PRODUCTS DATA
@@ -256,3 +257,6 @@ const Products = () => {
 };
 
 export default Products;
+
+
+

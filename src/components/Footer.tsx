@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
-import logo from "@/assets/valtum-logo.jpeg";
+//import logo from "@/assets/valtum-logo.jpeg";
+import logo from "@/assets/valtum-logo.png";
 
 const Footer = () => {
   return (
@@ -9,7 +10,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <img src={logo} alt="Valtum Lifts" className="h-10 w-auto" />
+            <img src={logo} alt="Valtum Lifts" className="h-12 w-auto" />
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
               Elevating spaces with precision engineering. Smart vertical
               mobility solutions for modern infrastructure.
@@ -22,7 +23,7 @@ const Footer = () => {
               Quick Links
             </h4>
             <ul className="space-y-3">
-              {["Home", "About", "Services", "Our Presence", "Contact"].map(
+              {["Home", "About", "Services", "Products", "Contact"].map(
                 (item) => (
                   <li key={item}>
                     <Link

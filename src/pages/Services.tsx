@@ -36,7 +36,7 @@ const services = [
       "Our certified technicians provide scheduled maintenance and rapid emergency repairs to minimize downtime and ensure passenger safety around the clock.",
     features: [
       "Preventive maintenance programs",
-      "24/7 emergency callout",
+      "Service available,7 days a week",
       "Parts replacement",
       "Safety inspections",
       "Performance optimization",

@@ -8,7 +8,6 @@ const navLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
   { name: "Services", path: "/services" },
-  { name: "Our Presence", path: "/our-presence" },
   { name: "Contact", path: "/contact" },
   { name: "Products", path: "/products" },
 ];
@@ -44,7 +43,7 @@ const Header = () => {
           <img
             src={logo}
             alt="Valtum Lifts"
-            className="h-16 w-auto object-contain"
+            className="h-20 w-auto object-contain"
           />
         </Link>
 

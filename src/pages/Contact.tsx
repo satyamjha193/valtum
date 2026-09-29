@@ -16,8 +16,60 @@ const Contact = () => {
     message: "",
   });
 
+  const validateForm = () => {
+  const nameRegex = /^[A-Za-z\s]{2,50}$/;
+  const phoneRegex = /^[6-9]\d{9}$/;
+  const emailRegex =
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  if (!nameRegex.test(formData.name.trim())) {
+    toast({
+      title: "Invalid Name",
+      description:
+        "Please enter a valid name using letters only.",
+    });
+    return false;
+  }
+
+  if (!phoneRegex.test(formData.phone.trim())) {
+    toast({
+      title: "Invalid Phone Number",
+      description:
+        "Phone number must contain exactly 10 digits.",
+    });
+    return false;
+  }
+
+  if (!emailRegex.test(formData.email.trim())) {
+    toast({
+      title: "Invalid Email",
+      description:
+        "Please enter a valid email address.",
+    });
+    return false;
+  }
+
+  if (formData.message.trim().length < 10) {
+    toast({
+      title: "Message Too Short",
+      description:
+        "Please enter at least 10 characters.",
+    });
+    return false;
+  }
+
+  return true;
+};
+
 const handleSubmit = (e: React.FormEvent) => {
   e.preventDefault();
+
+   if (!validateForm()) {
+    return;
+  }
+
+
+  
 
   emailjs
     .send(
@@ -104,7 +156,13 @@ const handleSubmit = (e: React.FormEvent) => {
                         type="text"
                         required
                         value={formData.name}
-                        onChange={handleChange}
+                        onChange={(e) => {
+                          const value = e.target.value.replace(/[^A-Za-z\s]/g, "");
+                          setFormData((prev) => ({
+                            ...prev,
+                            name: value,
+                          }));
+                        }}
                         maxLength={100}
                         className="w-full px-4 py-3 rounded-lg bg-surface-elevated border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 text-sm"
                         placeholder="Your name"
@@ -141,11 +199,18 @@ const handleSubmit = (e: React.FormEvent) => {
                       id="phone"
                       name="phone"
                       type="tel"
+                      required
                       value={formData.phone}
-                      onChange={handleChange}
-                      maxLength={20}
-                      className="w-full px-4 py-3 rounded-lg bg-surface-elevated border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 text-sm"
-                      placeholder="+91 98765 43210"
+                      onChange={(e) => {
+                        const value = e.target.value.replace(/\D/g, "");
+                        setFormData((prev) => ({
+                          ...prev,
+                          phone: value.slice(0, 10),
+                        }));
+                      }}
+                      maxLength={10}
+                      className="w-full px-4 py-3 rounded-lg bg-surface-elevated border border-border"
+                      placeholder="9876543210"
                     />
                   </div>
                   <div>
