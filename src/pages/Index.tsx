@@ -10,22 +10,16 @@ const Index = () => {
     <div className="min-h-screen">
       <Header />
 
-      {/* GST Highlight */}
-      <div className="flex justify-center py-3">
-        <div className="flex items-center gap-2 text-sm">
-          <span className="font-bold text-primary">
-            GST REGISTERED
-          </span>
+     
+{/* GST Information */}
+<div className="flex justify-center py-3">
+  <p className="text-xs sm:text-sm text-muted-foreground tracking-wide">
+    GSTIN: <span className="font-medium text-foreground/80">
+      36ABDFV2434K1Z0
+    </span>
+  </p>
+</div>
 
-          <span className="text-primary/40">
-            •
-          </span>
-
-          <span className="font-medium text-foreground/70">
-            GSTIN: 36XXXXXXXXXXXXX
-          </span>
-        </div>
-      </div>
 
       <main>
         <HeroSection />
